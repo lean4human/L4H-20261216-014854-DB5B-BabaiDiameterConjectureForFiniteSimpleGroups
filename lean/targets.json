@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "bf170182d7186cb07e68b5c84f593f278599c9ae0652703b36807554240adfb4",
+      "target_digest": "2c8b2e5b567b603b16b4852cda3da524bc130bc7e5949bf2ccc80008633714be",
       "source": {
-        "revision": "99c0edec6144b6f1a31dfd14bbd677034ed0a238",
+        "revision": "ac1e83e243886068b6ff78fae35ece16eead6d12",
         "path": "README.md",
-        "sha256": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624",
+        "sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c",
         "authors": [
           "László Babai"
         ],
