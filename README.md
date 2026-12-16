@@ -22,7 +22,7 @@ Location: Babai and Seress, On the diameter of permutation groups, European Jour
 
 Helfgott and Seress credit László Babai with the conjecture published in the joint 1992 paper with Ákos Seress. Helfgott established the case of the projective special linear group of degree two over prime fields. Breuillard, Green and Tao, and independently Pyber and Szabó, obtained polylogarithmic bounds for simple groups of Lie type of bounded rank. Helfgott and Seress obtained a quasipolynomial bound in the degree for alternating and symmetric groups.
 
-Previous manuscript commit: `ec9bed1b11e330503f6474867df61aa37190f2b4`
+Previous manuscript commit: `99c0edec6144b6f1a31dfd14bbd677034ed0a238`
 
 ## 中文题名
 
