@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-014854-DB5B-BabaiDiameterConjectureForFiniteSimpleGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bf170182d7186cb07e68b5c84f593f278599c9ae0652703b36807554240adfb4",
+      "source": {
+        "revision": "ec9bed1b11e330503f6474867df61aa37190f2b4",
+        "path": "README.md",
+        "sha256": "9deaf08cb76c6dc1bba6161c14df832f98100186b1cb789fe56206fc2872e6f3",
+        "authors": [
+          "László Babai"
+        ],
+        "locator": "Babai and Seress, On the diameter of permutation groups, European Journal of Combinatorics 13(4) (1992), 231–243, Conjecture 1.7. Helfgott and Seress, arXiv:1109.3550v5, PDF page 1, Section 1.1, Conjecture 1.",
+        "prior_credit": "Helfgott and Seress credit László Babai with the conjecture published in the joint 1992 paper with Ákos Seress. Helfgott established the case of the projective special linear group of degree two over prime fields. Breuillard, Green and Tao, and independently Pyber and Szabó, obtained polylogarithmic bounds for simple groups of Lie type of bounded rank. Helfgott and Seress obtained a quasipolynomial bound in the degree for alternating and symmetric groups."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute nonnegative integer $C$ such that for every finite nonabelian simple group $G$ and every generating set $S\\subseteq G$, the undirected Cayley graph satisfies\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+          "title": "Babai’s Diameter Conjecture for Finite Simple Groups",
+          "value": "The target asks whether one exponent bounds the diameters of all undirected Cayley graphs of finite nonabelian simple groups in terms of the logarithm of the group order. It makes the order of quantification over the exponent, the group and the generating set explicit."
+        },
+        "zh": {
+          "statement": "是否存在一个绝对的非负整数 $C$，使得对每个有限非交换单群 $G$ 及其任意生成集 $S\\subseteq G$，对应的无向 Cayley 图均满足\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+          "title": "Babai 有限单群直径猜想",
+          "value": "命题检验一个统一指数能否给所有有限非交换单群的无向 Cayley 图提供群阶的多对数上界。形式化明确了指数、群和生成集的量词顺序。"
+        }
+      }
+    }
+  }
 }
