@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is included in ℕ. Its right-hand bound is one, with zero power interpreted in ℝ even at the lower endpoint of the possible exponents.",
+      "clause": "exponent",
+      "conclusion": "If a version of the uniform bound has a prefactor K ≥ 1 and real exponent k, rounding k up and adding m with (log 4)^m ≥ K gives the displayed pure natural power.",
+      "definitions": "A natural number is a nonnegative integer, and its use as the exponent gives an ordinary natural power in the real numbers.",
+      "dependencies": "Absorbing an absolute prefactor uses the monotonicity of natural powers in the exponent for a real base larger than one, independently of the group.",
+      "hypotheses": "The admissible groups have at least four elements. The natural logarithm of their orders therefore has the common lower bound log 4, which is greater than one.",
+      "nonvacuity": "The group A₅ with its generating set of all 3-cycles has a 5-cycle at distance at least two from identity, so exponent zero cannot satisfy the universal condition.",
+      "quantifiers": "An existential binder for C precedes the group binder, so the choice of C can depend on neither the cardinality nor the isomorphism type of the group.",
+      "scope_and_credit": "Helfgott and Seress call the exponent absolute in Conjecture 1. The English and Chinese questions give that absolute choice the same natural-number domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime-order cyclic groups fail the noncommuting-pair premise. Including them would allow a cycle on p vertices from one generator, with diameter ⌊p/2⌋.",
+      "clause": "group-domain",
+      "conclusion": "A finite group of any universe admits a bijection with Fin n. Transport of the multiplication preserves simplicity, noncommutativity, order, and each generating-set Cayley diameter.",
+      "definitions": "IsSimpleGroup supplies group-theoretic simplicity, and a pair with ab ≠ ba is precisely a witness to failure of commutativity.",
+      "dependencies": "Transport along a group isomorphism preserves generated subgroups and inverse multiplication, hence induces a graph isomorphism that preserves all shortest path lengths.",
+      "hypotheses": "Fintype supplies finite enumeration, and neither simplicity nor noncommutativity requires a permutation representation of a prescribed degree or any bound on Lie rank.",
+      "nonvacuity": "The alternating group A₅ supplies a finite simple group in the domain. Its 3-cycles (123) and (345) do not commute.",
+      "quantifiers": "The universal type and instance binders range over all finite simple group structures on small types and the implication selects those with a noncommuting pair.",
+      "scope_and_credit": "Bajpai, Dona and Helfgott explicitly state the nonabelian scope and cite 1992 Conjecture 1.7. The 2013 restatement omits the adjective in its displayed sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set generates the trivial subgroup. The noncommuting witnesses guarantee that subgroup is proper in all groups to which the bound applies.",
+      "clause": "generating-set",
+      "conclusion": "Full closure makes every difference u⁻¹v a word in S and inverses, so each admissible S gives a graph in which all pairs are connected.",
+      "definitions": "Subgroup.closure S is the subgroup of finite words in S and their inverses, and ⊤ is the whole group.",
+      "dependencies": "The generated subgroup is determined by signed words: these words form a subgroup containing S, and any subgroup containing S contains all such words.",
+      "hypotheses": "The input is a subset of the vertex group with full subgroup closure. Subsets may contain the identity or omit the inverse of an included element.",
+      "nonvacuity": "The full set generates G. For nonabelian G, omitting a single nonidentity x while retaining x⁻¹ for an element x of order above two likewise leaves full closure.",
+      "quantifiers": "The set builder's existential over S lists every diameter realized by any generating set. Its supremum imposes the bound on every such S.",
+      "scope_and_credit": "The 1992 publisher abstract explicitly takes signed word lengths and the worst case over generators. Both statements quantify over an arbitrary generating set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For u = v, the empty walk gives distance zero. The vertex still participates in the maximum and its presence cannot increase a positive diameter.",
+      "clause": "vertices",
+      "conclusion": "Each group element occurs as a vertex and every vertex pair contributes a distance, including elements outside the chosen generating set.",
+      "definitions": "A simple graph built from a relation G → G → Prop has vertex type G, and the formula for the relation supplies its adjacency only.",
+      "dependencies": "Left translation by u⁻¹ is a bijection of the vertex type that preserves inverse products, sending a pair (u,v) to (1,u⁻¹v) at the same distance.",
+      "hypotheses": "The group instance provides the inverse and product in the edge relation. Finite cardinality of the carrier makes the vertex set finite for each S.",
+      "nonvacuity": "The vertex 1 belongs to the graph even when S omits it. For A₅ with the 3-cycles as S, the graph has all 60 vertices.",
+      "quantifiers": "The relation arguments g and h both range over the entire carrier G for each generating set. This type also indexes all pairs in the graph diameter.",
+      "scope_and_credit": "Helfgott and Seress name G as the vertex set in Section 1.1. Both manuscript definitions fix that full vertex set independently of S.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If 1 ∈ S, the base relation holds on diagonal pairs. fromRel removes those loops, and removing a loop leaves each shortest path length unchanged.",
+      "clause": "undirected-edges",
+      "conclusion": "The adjacency formula is g ≠ h and (g⁻¹h ∈ S or h⁻¹g ∈ S), exactly the simple undirected Cayley adjacency in both languages.",
+      "definitions": "Define R(g,h) by g⁻¹h ∈ S. The reverse relation says h⁻¹g ∈ S, which is equivalent to g⁻¹h belonging to the inverse set.",
+      "dependencies": "Mathlib's fromRel_adj expands adjacency to the conjunction of inequality and the disjunction of the two relation directions. The group identity (g⁻¹h)⁻¹ = h⁻¹g gives the stated inverse-set form.",
+      "hypotheses": "Symmetrization is performed by fromRel for every S with full subgroup closure, including those that are not inverse-closed.",
+      "nonvacuity": "Take a 3-cycle x in A₅ and S = G minus {x⁻¹}. The reverse relation creates the edge from 1 to x⁻¹ because x belongs to S.",
+      "quantifiers": "For each pair of distinct group elements, the adjacency condition holds precisely when either orientation satisfies the supplied membership relation.",
+      "scope_and_credit": "The source writes edges as unordered pairs {g,ga}. Traversing either orientation explains why the original definition uses signed word length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shortest path can be chosen without repeated vertices and has length at most |G| − 1. For a pair with equal endpoints the shortest length is zero.",
+      "clause": "graph-diameter",
+      "conclusion": "Every walk gives a signed word of equal length, and each signed word gives a walk of at most that length. The two minima agree, yielding the ordinary integer graph diameter.",
+      "definitions": "Mathlib takes the extended diameter over pairwise extended distances and converts to ℕ. Finite connected graphs have finite extended diameter.",
+      "dependencies": "The connectedness argument is needed for diam's conversion from extended naturals, because sending infinity to a natural would otherwise lose the disconnected distances.",
+      "hypotheses": "For a generating set S, a signed word for u⁻¹v gives a walk from u to v. Removing steps at 1 and then repeated vertices gives a path, so there are no infinite pairwise distances.",
+      "nonvacuity": "For S = G, every pair of distinct vertices is joined in one step. An admissible nonabelian group's full-set Cayley graph therefore contributes diameter one.",
+      "quantifiers": "The graph diameter takes the supremum over ordered pairs of vertices after minimizing length over paths joining each pair. Reversing a path leaves its length unchanged.",
+      "scope_and_credit": "Equation (1.1) of Helfgott and Seress gives the maximum of the shortest path lengths. Their following paragraph identifies those lengths with signed generator word lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different generating sets can yield the same d. Taking a set of diameter values discards only duplicates, and the one-value case gives that value as the maximum.",
+      "clause": "worst-case-diameter",
+      "conclusion": "The natural maximum is itself attained by a generating set. Its real cast bounds all individual real casts because natural casting preserves order.",
+      "definitions": "The type annotation makes sSup a natural-number operation. The result is the natural maximum of the realized diameters, which is then cast into ℝ.",
+      "dependencies": "The candidate retains the same comprehension predicate as the original file. Fixing the result type of sSup before the outer cast keeps the domain of that predicate at ℕ.",
+      "hypotheses": "Fintype G yields finitely many subsets, and S = G yields a valid member. These facts give a finite and nonempty set of realized natural diameters.",
+      "nonvacuity": "For A₅, the full generating set gives diameter one while the set of all 3-cycles gives diameter at least two. The maximum therefore records genuine variation among generating sets.",
+      "quantifiers": "The comprehension contains d precisely when at least one generating S realizes d. Comparing the maximum with a bound is equivalent to comparing every listed d with it.",
+      "scope_and_credit": "The publisher abstract for the 1992 paper calls it the diameter for worst-case generators. Section 1.1 of the coauthor restatement uses the same maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound ln |G| ≥ ln 4 > 1 permits increasing the exponent uniformly, even for the smallest groups in the domain. There is no near-one obstruction.",
+      "clause": "order-and-logarithm",
+      "conclusion": "The comparison uses (ln |G|)^C. A bound from another fixed logarithm base greater than one differs by a fixed factor for the chosen exponent and can be normalized.",
+      "definitions": "Fintype.card counts the elements of the carrier. Casting this natural to ℝ supplies the argument of Real.log, the natural logarithm on the positive reals.",
+      "dependencies": "Cardinality is invariant under a bijection of finite carriers, while Real.log evaluates its cast in ℝ. A transport to a small type preserves this expression.",
+      "hypotheses": "The noncommuting pair a,b makes 1,a,b,ab pairwise distinct, so the cardinal used by Real.log is positive and at least four.",
+      "nonvacuity": "For A₅ the base of the right-hand side is ln 60. Choosing a different generating set changes the graph diameter and leaves this base fixed.",
+      "quantifiers": "The base of the bound depends on G via its finite order alone, and all exponents are evaluated using the same natural number chosen before G.",
+      "scope_and_credit": "The conjecture uses the group order in the polylogarithmic bound. The separate alternating-group results often use permutation degree as their parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is accepted in both statements. If a source uses a strict bound, increasing the exponent by one makes the formerly weak upper bound strict since the base exceeds one.",
+      "clause": "cayley-bound",
+      "conclusion": "The candidate gives exactly the displayed weak inequality for every Cayley graph from a generating set. Conversely a weak bound for each S bounds their attained maximum.",
+      "definitions": "The outer cast places the maximum natural diameter and the natural power of the logarithm in the single ordered domain ℝ.",
+      "dependencies": "The explicit ℕ ascription sets the expected result type for sSup. The enclosing coercion supplies ℝ for the comparison and avoids the original ℕ → Prop versus ℝ → Prop conflict.",
+      "hypotheses": "Full subgroup closure gives finite graph distances, and the domain guarantees log |G| > 1, so both sides denote the intended real values.",
+      "nonvacuity": "The complete Cayley graph on A₅ gives diameter one and the 3-cycle graph gives a larger diameter. Both comparisons must hold at the same choice of exponent.",
+      "quantifiers": "After the exponent and group are fixed, the upper bound can be pulled through the maximum to quantify over every generating set, and the same implication works in reverse.",
+      "scope_and_credit": "The formula represents the general nonabelian simple-group conjecture. The quasipolynomial alternating-group theorem cited in the manuscript gives a different upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In bounded-rank results, exponents can grow with rank. Without an upper bound on that dependence such exponents do not supply the single witness demanded here.",
+      "clause": "uniform-over-groups-and-generators",
+      "conclusion": "To refute the target one would need, for every C, a finite nonabelian simple G and an S whose diameter is strictly larger than the real right-hand side.",
+      "definitions": "At a fixed exponent the group-dependent function is (Real.log of the group order) to that exponent. It has no generating-set or rank parameter.",
+      "dependencies": "The conversion from the maximum to the pointwise statement operates after G is fixed. It consequently does not move the existential over C below either universal condition.",
+      "hypotheses": "The only restrictions on G and S are the finite nonabelian simple-group conditions and full subgroup closure. The rank of a Lie-type group is unrestricted.",
+      "nonvacuity": "The family includes both A₅ and A₆, and each has multiple generating sets. Choosing a separate exponent for each individual group would follow from finiteness alone.",
+      "quantifiers": "The quantifier order is existence of C, then every admissible G, then every generating S through the maximum. Neither G nor S can be chosen before C.",
+      "scope_and_credit": "Helfgott and Seress report absolute uniformity in the conjecture and explain the rank dependence of earlier bounds. The last assumption in both languages makes uniformity explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8054e841d8b787cf1a5267b7741c3662487bfc575928388211f32d25b64693cb",
+  "repository": "lean4human/L4H-20261216-014854-DB5B-BabaiDiameterConjectureForFiniteSimpleGroups",
+  "reviewer_operation": "site-review-O3hJmka-OyJNT3i5llDUTPtefycQl7MZdPyCqLCdwDk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1992 publisher abstract directly establishes the use of signed word length and the worst case over generating sets. Helfgott and Seress, Section 1.1, supply the graph definition, the path formula, the absolute power and the attribution to Babai in the 1992 joint paper. Their displayed Conjecture 1 says finite simple groups. Taken literally with abelian simple groups this would include prime-order cycles of diameter ⌊p/2⌋, which outgrow any fixed power of log p. Bajpai, Dona and Helfgott explicitly state the nonabelian scope and cite that same Conjecture 1.7. Eberhard, Maini, Sabatini and Tracey also state the nonabelian version. The numbered text of the 1992 article was unavailable in the fixed packet. The bilingual manuscript restates the supported nonabelian scope. An absolute prefactor or a real exponent can be absorbed by increasing the natural exponent uniformly since log |G| ≥ log 4 > 1.",
+  "source_digest": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2c8b2e5b567b603b16b4852cda3da524bc130bc7e5949bf2ccc80008633714be",
-      "source": {
-        "revision": "ac1e83e243886068b6ff78fae35ece16eead6d12",
-        "path": "README.md",
-        "sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c",
-        "authors": [
-          "László Babai"
-        ],
-        "locator": "Babai and Seress, On the diameter of permutation groups, European Journal of Combinatorics 13(4) (1992), 231–243, Conjecture 1.7. Helfgott and Seress, arXiv:1109.3550v5, PDF page 1, Section 1.1, Conjecture 1.",
-        "prior_credit": "Helfgott and Seress credit László Babai with the conjecture published in the joint 1992 paper with Ákos Seress. Helfgott established the case of the projective special linear group of degree two over prime fields. Breuillard, Green and Tao, and independently Pyber and Szabó, obtained polylogarithmic bounds for simple groups of Lie type of bounded rank. Helfgott and Seress obtained a quasipolynomial bound in the degree for alternating and symmetric groups."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute nonnegative integer $C$ such that for every finite nonabelian simple group $G$ and every generating set $S\\subseteq G$, the undirected Cayley graph satisfies\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
@@ -35,7 +23,43 @@
           "title": "Babai 有限单群直径猜想",
           "value": "命题检验一个统一指数能否给所有有限非交换单群的无向 Cayley 图提供群阶的多对数上界。形式化明确了指数、群和生成集的量词顺序。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The group domain excludes the trivial and cyclic prime-order groups by its noncommuting-pair premise. In the graph, equal endpoints have distance zero and including the identity generator produces no edge. Noncommutativity gives at least four group elements, so the logarithmic base exceeds one even for the smallest admissible group.",
+        "correspondence": {
+          "conclusion": "One C in ℕ bounds the real cast of the greatest natural diameter by the natural logarithm of the group order raised to C. The same real bound holds for each admissible generating set exactly when it holds for that maximum.",
+          "correspondence": "Both languages make a single exponent precede the group and generating-set quantifiers. The Lean term expresses the last universal condition by bounding the attained supremum. The natural ascription on sSup ensures that the set builder still contains natural graph diameters.",
+          "definitions": "Vertices are the carrier G. Symmetrizing the relation g⁻¹h ∈ S supplies inverse steps, and the simple graph omits loops. The generated subgroup is all of G exactly when signed generator words connect the graph. The group diameter is the maximum of the resulting graph diameters.",
+          "hypotheses": "Group, Fintype and IsSimpleGroup supply a finite simple group, and the implication premise asks for a noncommuting pair. Subgroup.closure S = ⊤ selects every generating subset, with no further condition on its cardinality or symmetry.",
+          "reviewer": "site-review-O3hJmka-OyJNT3i5llDUTPtefycQl7MZdPyCqLCdwDk",
+          "scope": "The 1992 publisher abstract confirms the signed word metric and worst-case convention. The numbered 1992 text is unavailable in the frozen material. The coauthor restatement locates and attributes it, and the later Conjecture 1.1 explicitly supplies the nonabelian wording. The finite target includes alternating and Lie-type groups of unrestricted rank.",
+          "source_statement": "Helfgott and Seress, arXiv:1109.3550v5, Section 1.1, Equation (1.1) and Conjecture 1, restate the worst-case undirected diameter and credit Babai, citing Conjecture 1.7 of the 1992 joint paper. Bajpai, Dona and Helfgott, arXiv:2110.02942v3, Conjecture 1.1, cite the same numbered source with an explicit nonabelian restriction."
+        },
+        "dependencies": "The source-level identification uses fromRel_adj, group closure by signed words, the definition of SimpleGraph.diam via finite distances in a connected graph, the maximum of a finite nonempty set of naturals, and monotonicity of the cast to ℝ.",
+        "domains": "The exponent and graph diameters are natural numbers. The maximum is computed in ℕ and compared in ℝ after the cast. Every finite group can be transported to the small type Fin of its cardinality without changing its group-theoretic or graph-theoretic data.",
+        "evidence": {
+          "audit_sha256": "cff8a1d7f06969288646da312c3447953e373d62ae1f1897dd3b909785b7cc0b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "8054e841d8b787cf1a5267b7741c3662487bfc575928388211f32d25b64693cb"
+        },
+        "nonvacuity": "A₅ is a finite nonabelian simple group. Its full generating set gives a complete graph, and its set of 3-cycles generates it but leaves a 5-cycle at distance at least two from the identity. Every admissible group has at least its full set among the generators considered.",
+        "preparer": "site-publication-ac1e83e243886068b6ff78fae35ece16eead6d12",
+        "reviewer": "site-review-O3hJmka-OyJNT3i5llDUTPtefycQl7MZdPyCqLCdwDk",
+        "source_sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c",
+        "target_digest": "2c8b2e5b567b603b16b4852cda3da524bc130bc7e5949bf2ccc80008633714be"
+      },
+      "source": {
+        "authors": [
+          "László Babai"
+        ],
+        "locator": "Babai and Seress, On the diameter of permutation groups, European Journal of Combinatorics 13(4) (1992), 231–243, Conjecture 1.7. Helfgott and Seress, arXiv:1109.3550v5, PDF page 1, Section 1.1, Conjecture 1.",
+        "path": "README.md",
+        "prior_credit": "Helfgott and Seress credit László Babai with the conjecture published in the joint 1992 paper with Ákos Seress. Helfgott established the case of the projective special linear group of degree two over prime fields. Breuillard, Green and Tao, and independently Pyber and Szabó, obtained polylogarithmic bounds for simple groups of Lie type of bounded rank. Helfgott and Seress obtained a quasipolynomial bound in the degree for alternating and symmetric groups.",
+        "revision": "ac1e83e243886068b6ff78fae35ece16eead6d12",
+        "sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c"
+      },
+      "state": "ready",
+      "target_digest": "2c8b2e5b567b603b16b4852cda3da524bc130bc7e5949bf2ccc80008633714be"
     }
   }
 }
