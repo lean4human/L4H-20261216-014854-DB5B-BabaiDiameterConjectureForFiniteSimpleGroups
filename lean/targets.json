@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "bf170182d7186cb07e68b5c84f593f278599c9ae0652703b36807554240adfb4",
       "source": {
-        "revision": "ec9bed1b11e330503f6474867df61aa37190f2b4",
+        "revision": "99c0edec6144b6f1a31dfd14bbd677034ed0a238",
         "path": "README.md",
-        "sha256": "9deaf08cb76c6dc1bba6161c14df832f98100186b1cb789fe56206fc2872e6f3",
+        "sha256": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624",
         "authors": [
           "László Babai"
         ],
