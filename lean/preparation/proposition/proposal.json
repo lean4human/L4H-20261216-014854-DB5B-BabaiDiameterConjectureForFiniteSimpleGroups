@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute nonnegative integer $C$",
+      "id": "uniform-exponent",
+      "lean_fragment": "∃ C : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite nonabelian simple group $G$",
+      "id": "finite-simple-group",
+      "lean_fragment": "∀ (G : Type) [Group G] [Fintype G] [IsSimpleGroup G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "有限非交换单群 $G$",
+      "id": "nonabelian-scope",
+      "lean_fragment": "(∃ a b : G, a * b ≠ b * a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every generating set $S\\subseteq G$",
+      "id": "arbitrary-generating-set",
+      "lean_fragment": "∃ S : Set G, Subgroup.closure S = ⊤ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices $g,h\\in G$ are adjacent exactly when $g^{-1}h\\in S\\cup S^{-1}$.",
+      "id": "symmetric-cayley-adjacency",
+      "lean_fragment": "SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its diameter is the maximum, over all pairs of vertices, of the length of a shortest path joining them. The group diameter $\\operatorname{diam}(G)$ is the maximum of these graph diameters over all generating sets.",
+      "id": "worst-case-diameter",
+      "lean_fragment": "sSup {d : ℕ |\n          ∃ S : Set G, Subgroup.closure S = ⊤ ∧\n            (SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+      "id": "polylogarithmic-bound",
+      "lean_fragment": "≤\n          (Real.log (Fintype.card G : ℝ)) ^ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99c0edec6144b6f1a31dfd14bbd677034ed0a238",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses a single exponent for every finite nonabelian simple group. For each group it takes the largest diameter across all generating sets, with distance measured in the undirected Cayley graph.",
+      "credit": "Helfgott and Seress attribute the conjecture to László Babai and locate it in his 1992 paper with Ákos Seress. Helfgott settled the prime-field projective special linear groups of degree two within the simple-group range. Breuillard, Green and Tao and, independently, Pyber and Szabó established bounds for bounded Lie rank. Helfgott and Seress proved a quasipolynomial bound for alternating and symmetric groups.",
+      "motivation": "Even a sparse generating set reaches every element of a finite group. Babai’s conjecture asks how many steps are needed in the worst case, when each generator and its inverse are both available.",
+      "statement": "Does there exist an absolute nonnegative integer $C$ such that for every finite nonabelian simple group $G$ and every generating set $S\\subseteq G$, the undirected Cayley graph satisfies\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+      "title": "Babai’s Diameter Conjecture for Finite Simple Groups"
+    },
+    "zh": {
+      "contribution": "Lean 目标用一个指数同时约束所有有限非交换单群。它对每个群取所有生成集的无向 Cayley 图直径的最大值，因此最短路与对生成集取最坏情形的含义均可逐项核对。",
+      "credit": "Helfgott 与 Seress 将猜想归功于 László Babai，并指向他与 Ákos Seress 合著的 1992 年论文。Helfgott 解决了素域上射影特殊线性群 PSL₂ 的单群情形。Breuillard、Green、Tao 与 Pyber、Szabó 分别证明了有界李秩的多对数界。Helfgott 与 Seress 给出了交错群和对称群的准多项式界。",
+      "motivation": "只要一个集合生成有限群，就可以用其中的元素及其逆元走到群中的任意元素。Babai 的猜想问，即使生成集取到最坏情形，从一个元素走到另一个元素需要多少步。",
+      "statement": "是否存在一个绝对的非负整数 $C$，使得对每个有限非交换单群 $G$ 及其任意生成集 $S\\subseteq G$，对应的无向 Cayley 图均满足\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+      "title": "Babai 有限单群直径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-014854-DB5B-BabaiDiameterConjectureForFiniteSimpleGroups",
+  "review_scope": {
+    "boundary_cases": "平凡群和素数阶循环群均在题域之外。允许的群至少有四个元素，控制了自然对数的共同下界。生成集含单位元不会改变简单图的路径长度。",
+    "correspondence": {
+      "conclusion": "存在一个自然数 C，使每个允许的群及其每个生成集的无向 Cayley 图直径至多为群阶的自然对数的 C 次幂。另可沿最大值见证把反例还原为一个生成集。",
+      "correspondence": "显式标注 d 为自然数的集合记录有限非空的直径取值，其 sSup 为最大元。fromRel 的反向关系给出逆元边，有限性与连通性让 diam 取到实际最短路的最大值。",
+      "definitions": "每一步沿右乘一个生成元或其逆元的边移动。左平移保持距离。图直径是最短路径长度的最大值，群直径再对全部生成集最大化。",
+      "hypotheses": "G 具有有限载体，非平凡且没有非平凡真正规子群，并存在不交换的两个元素。生成性由子群闭包等于全群给出，允许未对称化的生成集。",
+      "reviewer": "site-review-H7lqrUMEATM3NFFTUxA6vAunz80vBIsziVioizj9z-E",
+      "scope": "对数换底、绝对前因子、实指数与严格不等式都可用同一个更大的整数指数处理。Lohrey 与 Thumm 采用有向词长，其统一多对数问题与本题通过 Helfgott 与 Seress 第 3 页引用的有向直径比较相通。",
+      "source_statement": "Helfgott 与 Seress 在 arXiv:1109.3550v5 第 1 页第 1.1 节猜想 1 明确署名 Babai 并定位到 [BS92, Conj. 1.7]。Bajpai、Dona 与 Helfgott 对同一编号的猜想 1.1 明文限定有限非交换单群。"
+    },
+    "dependencies": "对应关系使用固定版本的 Mathlib 单群、子群闭包、fromRel、diam、有限基数及实对数定义。正式 Lean 目标展开和内核验收归属题仓的服务端 CI。",
+    "domains": "Lean 的小类型量化足以涵盖抽象有限群，因为可把群结构搬到同阶的 Fin 类型。全称量化涵盖非交换单群的所有生成集合。",
+    "nonvacuity": "A₅ 给出允许的群，取全群为生成集给出直径为 1 的完整图。其三循环生成集给出直径至少为 2，且两种生成集均在上确界中。",
+    "preparer": "site-publication-99c0edec6144b6f1a31dfd14bbd677034ed0a238",
+    "reviewer": "site-review-H7lqrUMEATM3NFFTUxA6vAunz80vBIsziVioizj9z-E",
+    "source_sha256": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624",
+    "target_digest": "bf170182d7186cb07e68b5c84f593f278599c9ae0652703b36807554240adfb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Babai"
+    ],
+    "locator": "Babai and Seress, On the diameter of permutation groups, European Journal of Combinatorics 13(4) (1992), 231–243, Conjecture 1.7. Helfgott and Seress, arXiv:1109.3550v5, PDF page 1, Section 1.1, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "Helfgott and Seress credit László Babai with the conjecture published in the joint 1992 paper with Ákos Seress. Helfgott established the case of the projective special linear group of degree two over prime fields. Breuillard, Green and Tao, and independently Pyber and Szabó, obtained polylogarithmic bounds for simple groups of Lie type of bounded rank. Helfgott and Seress obtained a quasipolynomial bound in the degree for alternating and symmetric groups.",
+    "revision": "99c0edec6144b6f1a31dfd14bbd677034ed0a238",
+    "sha256": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624"
+  },
+  "source_digest": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624",
+  "sources": {
+    "README.md": {
+      "sha256": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ C : ℕ,\n    ∀ (G : Type) [Group G] [Fintype G] [IsSimpleGroup G],\n      (∃ a b : G, a * b ≠ b * a) →\n        (sSup {d : ℕ |\n          ∃ S : Set G, Subgroup.closure S = ⊤ ∧\n            (SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam = d} : ℝ) ≤\n          (Real.log (Fintype.card G : ℝ)) ^ C\n",
+    "state": "preparing",
+    "target_digest": "bf170182d7186cb07e68b5c84f593f278599c9ae0652703b36807554240adfb4"
+  },
+  "target_id": "proposition"
+}
