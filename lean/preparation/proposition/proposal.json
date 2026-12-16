@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute nonnegative integer $C$",
+      "id": "exponent",
+      "lean_fragment": "∃ C : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite nonabelian simple group $G$",
+      "id": "group-domain",
+      "lean_fragment": "∀ (G : Type) [Group G] [Fintype G] [IsSimpleGroup G],\n      (∃ a b : G, a * b ≠ b * a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $\\langle S\\rangle=G$ means that $S$ generates $G$ as a group.",
+      "id": "generating-set",
+      "lean_fragment": "∃ S : Set G, Subgroup.closure S = ⊤ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has vertex set $G$.",
+      "id": "vertices",
+      "lean_fragment": "(SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices $g,h\\in G$ are adjacent exactly when $g^{-1}h\\in S\\cup S^{-1}$.",
+      "id": "undirected-edges",
+      "lean_fragment": "SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its diameter is the maximum, over all pairs of vertices, of the length of a shortest path joining them.",
+      "id": "graph-diameter",
+      "lean_fragment": "(SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group diameter $\\operatorname{diam}(G)$ is the maximum of these graph diameters over all generating sets.",
+      "id": "worst-case-diameter",
+      "lean_fragment": "((sSup {d : ℕ |\n          ∃ S : Set G, Subgroup.closure S = ⊤ ∧\n            (SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam = d} : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $|G|$ is the order of $G$ and $\\log$ is the natural logarithm.",
+      "id": "order-and-logarithm",
+      "lean_fragment": "(Real.log (Fintype.card G : ℝ)) ^ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+      "id": "cayley-bound",
+      "lean_fragment": "((sSup {d : ℕ |\n          ∃ S : Set G, Subgroup.closure S = ⊤ ∧\n            (SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam = d} : ℕ) : ℝ) ≤\n          (Real.log (Fintype.card G : ℝ)) ^ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same $C$ applies to all groups and generating sets.",
+      "id": "uniform-over-groups-and-generators",
+      "lean_fragment": "∃ C : ℕ,\n    ∀ (G : Type) [Group G] [Fintype G] [IsSimpleGroup G],\n      (∃ a b : G, a * b ≠ b * a) →\n        ((sSup {d : ℕ |\n          ∃ S : Set G, Subgroup.closure S = ⊤ ∧\n            (SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam = d} : ℕ) : ℝ) ≤\n          (Real.log (Fintype.card G : ℝ)) ^ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac1e83e243886068b6ff78fae35ece16eead6d12",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states one natural exponent for all finite nonabelian simple groups and all generating sets. For each group it takes the maximum undirected Cayley graph diameter as a natural number and then compares its real value with a power of the natural logarithm of the group order.",
+      "credit": "Helfgott and Seress credit László Babai with Conjecture 1.7 in the 1992 paper by Babai and Ákos Seress. Helfgott established the prime-field projective special linear case in degree two. Breuillard, Green and Tao and, independently, Pyber and Szabó established bounds for bounded Lie rank. Helfgott and Seress proved a quasipolynomial upper bound for alternating and symmetric groups.",
+      "motivation": "A generating set describes which moves are available in a group. Taking the largest Cayley graph diameter tests how long it can take to reach any group element when the generating set is chosen arbitrarily.",
+      "statement": "Does there exist an absolute nonnegative integer $C$ such that for every finite nonabelian simple group $G$ and every generating set $S\\subseteq G$, the undirected Cayley graph satisfies\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+      "title": "Babai’s Diameter Conjecture for Finite Simple Groups"
+    },
+    "zh": {
+      "contribution": "Lean 命题用同一个非负整数指数覆盖所有有限非交换单群及其任意生成集。对每个群，先在自然数中求无向 Cayley 图直径的最大值，再把它转成实数，与群阶自然对数的幂比较。",
+      "credit": "Helfgott 与 Seress 将猜想归功于 László Babai，并指向 Babai 与 Ákos Seress 合著的 1992 年论文中的猜想 1.7。Helfgott 证明了素域上的二维射影特殊线性群情形。Breuillard、Green 与 Tao 和 Pyber 与 Szabó 分别给出了李秩有界时的上界。Helfgott 与 Seress 证明了交错群和对称群的准多项式上界。",
+      "motivation": "选定一组生成元后，每一步只能右乘一个生成元或其逆元。对所有生成集取图直径的最大值，可以衡量生成元选得最不利时，从单位元到达任意群元素需要走多远。",
+      "statement": "是否存在一个绝对的非负整数 $C$，使得对每个有限非交换单群 $G$ 及其任意生成集 $S\\subseteq G$，对应的无向 Cayley 图均满足\n\n$$\\operatorname{diam}\\!\\bigl(\\operatorname{Cay}(G,S)\\bigr)\\le (\\log |G|)^C.$$",
+      "title": "Babai 有限单群直径猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-014854-DB5B-BabaiDiameterConjectureForFiniteSimpleGroups",
+  "review_scope": {
+    "boundary_cases": "The group domain excludes the trivial and cyclic prime-order groups by its noncommuting-pair premise. In the graph, equal endpoints have distance zero and including the identity generator produces no edge. Noncommutativity gives at least four group elements, so the logarithmic base exceeds one even for the smallest admissible group.",
+    "correspondence": {
+      "conclusion": "One C in ℕ bounds the real cast of the greatest natural diameter by the natural logarithm of the group order raised to C. The same real bound holds for each admissible generating set exactly when it holds for that maximum.",
+      "correspondence": "Both languages make a single exponent precede the group and generating-set quantifiers. The Lean term expresses the last universal condition by bounding the attained supremum. The natural ascription on sSup ensures that the set builder still contains natural graph diameters.",
+      "definitions": "Vertices are the carrier G. Symmetrizing the relation g⁻¹h ∈ S supplies inverse steps, and the simple graph omits loops. The generated subgroup is all of G exactly when signed generator words connect the graph. The group diameter is the maximum of the resulting graph diameters.",
+      "hypotheses": "Group, Fintype and IsSimpleGroup supply a finite simple group, and the implication premise asks for a noncommuting pair. Subgroup.closure S = ⊤ selects every generating subset, with no further condition on its cardinality or symmetry.",
+      "reviewer": "site-review-O3hJmka-OyJNT3i5llDUTPtefycQl7MZdPyCqLCdwDk",
+      "scope": "The 1992 publisher abstract confirms the signed word metric and worst-case convention. The numbered 1992 text is unavailable in the frozen material. The coauthor restatement locates and attributes it, and the later Conjecture 1.1 explicitly supplies the nonabelian wording. The finite target includes alternating and Lie-type groups of unrestricted rank.",
+      "source_statement": "Helfgott and Seress, arXiv:1109.3550v5, Section 1.1, Equation (1.1) and Conjecture 1, restate the worst-case undirected diameter and credit Babai, citing Conjecture 1.7 of the 1992 joint paper. Bajpai, Dona and Helfgott, arXiv:2110.02942v3, Conjecture 1.1, cite the same numbered source with an explicit nonabelian restriction."
+    },
+    "dependencies": "The source-level identification uses fromRel_adj, group closure by signed words, the definition of SimpleGraph.diam via finite distances in a connected graph, the maximum of a finite nonempty set of naturals, and monotonicity of the cast to ℝ.",
+    "domains": "The exponent and graph diameters are natural numbers. The maximum is computed in ℕ and compared in ℝ after the cast. Every finite group can be transported to the small type Fin of its cardinality without changing its group-theoretic or graph-theoretic data.",
+    "nonvacuity": "A₅ is a finite nonabelian simple group. Its full generating set gives a complete graph, and its set of 3-cycles generates it but leaves a 5-cycle at distance at least two from the identity. Every admissible group has at least its full set among the generators considered.",
+    "preparer": "site-publication-ac1e83e243886068b6ff78fae35ece16eead6d12",
+    "reviewer": "site-review-O3hJmka-OyJNT3i5llDUTPtefycQl7MZdPyCqLCdwDk",
+    "source_sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c",
+    "target_digest": "2c8b2e5b567b603b16b4852cda3da524bc130bc7e5949bf2ccc80008633714be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Babai"
+    ],
+    "locator": "Babai and Seress, On the diameter of permutation groups, European Journal of Combinatorics 13(4) (1992), 231–243, Conjecture 1.7. Helfgott and Seress, arXiv:1109.3550v5, PDF page 1, Section 1.1, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "Helfgott and Seress credit László Babai with the conjecture published in the joint 1992 paper with Ákos Seress. Helfgott established the case of the projective special linear group of degree two over prime fields. Breuillard, Green and Tao, and independently Pyber and Szabó, obtained polylogarithmic bounds for simple groups of Lie type of bounded rank. Helfgott and Seress obtained a quasipolynomial bound in the degree for alternating and symmetric groups.",
+    "revision": "ac1e83e243886068b6ff78fae35ece16eead6d12",
+    "sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c"
+  },
+  "source_digest": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c",
+  "sources": {
+    "README.md": {
+      "sha256": "2cfc5f2bdcd2e8e02cb77dba15a9ae759683adbcfda30722e6495b8f6c8c477c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ C : ℕ,\n    ∀ (G : Type) [Group G] [Fintype G] [IsSimpleGroup G],\n      (∃ a b : G, a * b ≠ b * a) →\n        ((sSup {d : ℕ |\n          ∃ S : Set G, Subgroup.closure S = ⊤ ∧\n            (SimpleGraph.fromRel (fun g h : G => g⁻¹ * h ∈ S)).diam = d} : ℕ) : ℝ) ≤\n          (Real.log (Fintype.card G : ℝ)) ^ C\n",
+    "state": "preparing",
+    "target_digest": "2c8b2e5b567b603b16b4852cda3da524bc130bc7e5949bf2ccc80008633714be"
+  },
+  "target_id": "proposition"
+}
