@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "严格上界与弱上界的存在性等价。利用 b > 1，把弱界的自然数指数加一即可得到严格界。",
+      "clause": "uniform-exponent",
+      "conclusion": "若文献给出 b 的 a 次幂乘以绝对常数 K，选 C ≥ a 并令 (ln 4) 的 C−a 次幂大于 K，即得到题面统一界。",
+      "definitions": "Lean 的 ℕ 恰好给出非负整数。实数底数用自然数次幂运算，与题面指数的含义一致。",
+      "dependencies": "实指数可向上取整。任何固定底数 q > 1 的对数都等于自然对数乘以 1/ln q，故换底只引入绝对因子。",
+      "hypotheses": "群域中的对数底数 b = ln |G| 有统一下界 ln 4 > 1，所以把指数增大时每个右端一起增大。",
+      "nonvacuity": "A₅ 的全体三循环生成 A₅，但双换位的词长至少为二。因此 C = 0 虽合法，却无法使全称断言成立。",
+      "quantifiers": "存在量词在群、群结构实例和生成集的量词之前。选定一次 C 后，同一个 C 必须同时约束所有允许的图。",
+      "scope_and_credit": "Helfgott 与 Seress 的猜想 1 要求绝对常数。固定李秩得到的指数 c(r) 只在已固定的秩范围内统一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群被非平凡性排除。仅满足有限、非交换的群仍须通过单性条件，例如 S₅ 的正规子群 A₅ 使其不在群域中。",
+      "clause": "finite-simple-group",
+      "conclusion": "群同构保留生成性并诱导 Cayley 图同构，因此直径和群阶都与有限群的具体底层表示无关。",
+      "definitions": "Fintype 给出有限载体。IsSimpleGroup 含非平凡性，并规定所有正规子群都是平凡子群或全群。",
+      "dependencies": "任意宇宙中的有限群都可沿有限载体到 Fin |G| 的双射搬运群结构，连同子群格和直径一并保留。",
+      "hypotheses": "Group 实例为群乘法、逆元和子群闭包提供结构。紧随这一行的蕴含另行施加非交换条件。",
+      "nonvacuity": "A₅ 是有限非交换单群，可以作为带所有所需实例的具体输入。其群阶为 60。",
+      "quantifiers": "对所有底层类型及给定的群、有限性和单性实例作全称量化，范围包括同一群阶下不同的群结构。",
+      "scope_and_credit": "Bajpai、Dona 与 Helfgott 猜想 1.1 及 Eberhard 等猜想 2 均明确写成有限非交换单群，覆盖交错群和李型单群等分支。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果把范围扩大到所有非平凡单群，奇素数 p 的循环群用一个生成元所得无向图的直径为 (p−1)/2，会超过任意固定的对数幂。",
+      "clause": "nonabelian-scope",
+      "conclusion": "因此每个满足有限、单性和非交换性的群进入统一界的作用域，正好与中文题面的群域一致。",
+      "definitions": "群是交换群当且仅当每一对元素的两个乘积相等。出现一对不相等的乘积就刻画了非交换性。",
+      "dependencies": "若 ab ≠ ba，则 1、a、b、ab 两两不同。比如 ab = 1 会给出 b = a⁻¹，从而推出 ab = ba。",
+      "hypotheses": "单性与非交换性各有作用。素数阶循环群满足单性条件，所有元素对仍然交换，因而无法提供这一见证。",
+      "nonvacuity": "在 A₅ 中，三循环 (1 2 3) 与 (3 4 5) 的两种复合顺序作用不同，直接给出非交换见证。",
+      "quantifiers": "对每个候选群要求存在一对不交换的元素后，才承诺后续的直径界。见证可以随群变化。",
+      "scope_and_credit": "Helfgott 与 Seress 的重述写作所有有限单群。Bajpai、Dona 与 Helfgott 对该编号的陈述明确限定非交换情形，循环群反例也说明这一限定有实质作用。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集与仅由单位元构成的集合都只生成平凡子群。在允许的非平凡群里，两者均不会产生直径值见证。",
+      "clause": "arbitrary-generating-set",
+      "conclusion": "对 S ∪ S⁻¹ 取子群闭包得到与 S 相同的子群。对称化保留生成性，也保留题面指定的无向图。",
+      "definitions": "Subgroup.closure S 是包含 S 的所有子群的交。其等于顶子群当且仅当 S 生成整个群。",
+      "dependencies": "如果有限非空集合的最大元受界，各元素均受界。反过来，逐个生成集的界约束最大元的一个见证。",
+      "hypotheses": "Set G 包含有限载体 G 上的任意子集。生成条件对 S 的大小、是否含单位元和是否逆封闭均无额外要求。",
+      "nonvacuity": "全体元素组成的集合生成 G，故每个允许的群至少有一个生成集。含单位元的生成集也被量化。",
+      "quantifiers": "集合中的存在量词为每个可达直径值记录生成集见证。外层上确界受界意味着其中每个生成集的直径均受同一界。",
+      "scope_and_credit": "Helfgott 与 Seress 在式 (1.1) 后最大化所有生成集。Pyber 与 Szabó 的对称生成集约定可由 S ∪ S⁻¹ 对接。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 g = h 时距离为零且图无自环。即使 1 ∈ S，最短词也可省去单位元步，因而两种表示的距离一致。",
+      "clause": "symmetric-cayley-adjacency",
+      "conclusion": "从 g 到 h 的最短路径长度等于 g⁻¹h 在 S ∪ S⁻¹ 中的最短词长。每步标签由相邻顶点的左差确定。",
+      "definitions": "fromRel_adj 的条件是 g ≠ h 且 g⁻¹h 或 h⁻¹g 属于 S。由于 h⁻¹g = (g⁻¹h)⁻¹，这等价于并集公式。",
+      "dependencies": "左平移同时作用于两个顶点时保持 g⁻¹h 不变。这给出距离的左不变性，并把所有点对的距离归约到从单位元出发的距离。",
+      "hypotheses": "生成性保证任意 g⁻¹h 都可以写成生成元与其逆元的有限乘积，于是可从 g 经右乘逐步走到 h。",
+      "nonvacuity": "若 S 含一个三阶元素 s 并省去其逆元，仍可沿无向边从 1 到 s⁻¹。反向关系在这对顶点上直接贡献边。",
+      "quantifiers": "邻接规则对每一对顶点 g、h 生效。换序时 fromRel 使用 h⁻¹g 作为候选，两个方向给出同一无向边。",
+      "scope_and_credit": "HelfgottSeress.txt 和 PDF 第 1 页都使用生成元与逆元的字长。Lohrey 与 Thumm 则使用有向词长，其结论需通过两种直径的比较来读。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib 的 diam 在不连通时会把无穷扩展直径转为零。生成条件排除了这一默认值被误当作有效最短路径上界。",
+      "clause": "worst-case-diameter",
+      "conclusion": "sSup 的最大元来自一个实际生成集。对该数作实数比较与要求每个图直径都满足相同实数界等价。",
+      "definitions": "集合构式把自然数 d 收入当且仅当某个生成集的 SimpleGraph.diam 恰等于 d。有限非空集合的自然数上确界等于最大元。",
+      "dependencies": "有限载体的子集族有限。结合全体元素组成的生成集存在，可同时证明上确界集合有限、非空、最大值可达。",
+      "hypotheses": "G 有有限多个顶点，且每个计入的 S 产生连通图。所有顶点对的距离因此有限，并在某一对顶点上取到最大。",
+      "nonvacuity": "取 S = G 得到完整图，非平凡群上的直径为 1。每条最短路径可以去除重复点，故所有取值至多为 |G|−1。",
+      "quantifiers": "每个 S 的图直径先在全部顶点对上取最大，之后再对所有生成集所得直径值取上确界。这两层极值均在固定的 G 内。",
+      "scope_and_credit": "两级最大值与 Helfgott 与 Seress 第 1.1 节式 (1.1) 及紧接的群直径定义相合。Helfgott 与 Seress 的交错群界也采用这一最坏情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "右侧允许等号。若某一文献版本写严格不等式，因 ln |G| > 1，原来的弱界可通过统一增大一次指数转为严格界。",
+      "clause": "polylogarithmic-bound",
+      "conclusion": "界是群阶对数的固定次幂。对 Aₙ，ln(n!/2) 与 n ln n 同阶，故该猜想会给出关于度数 n 的统一多项式界。",
+      "definitions": "Fintype.card 给出群载体的元素个数。自然数群阶转入实数后取自然对数，左侧的自然数最大直径也按实数比较。",
+      "dependencies": "若文献用大 O 给出 K (ln |G|)^a，只需 K、a 都绝对。共同下界 ln 4 让超出 a 的固定指数余量吸收 K。",
+      "hypotheses": "非交换见证保证 ln |G| 大于一，有限性保证群阶和图直径均为有限量，两侧实数和幂的含义确定。",
+      "nonvacuity": "交错群 Aₙ 在 n ≥ 5 时给出一族群阶无界的输入。有限多个散在单群可各自取最坏直径，再用一个足够大的指数一起覆盖。",
+      "quantifiers": "同一个 C 覆盖整个群域的每个生成集。其否定要求对每个自然数 C 给出一个允许的群和一个超出右端的生成集。",
+      "scope_and_credit": "Helfgott 与 Seress 的交错群界 exp(O((ln n)^4 ln ln n)) 为准多项式。秩依赖多对数界与对含有 transvection 的生成集的结果也各有范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ba6b6f8ba9e9abaea566e9838e4d1476abb1c5e8800da46d102d517a75a8987",
+  "repository": "lean4human/L4H-20261216-014854-DB5B-BabaiDiameterConjectureForFiniteSimpleGroups",
+  "reviewer_operation": "site-review-H7lqrUMEATM3NFFTUxA6vAunz80vBIsziVioizj9z-E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊存档与 Crossref 核实了合著者、篇名、卷期、页码和 DOI。原刊全文的编号行仍缺可读原件，编号和归属由合作者 Seress 在 Helfgott 与 Seress 第 1 页的明确重述给出，Bajpai、Dona 与 Helfgott 对该编号的陈述以及 2026 年 Eberhard 等的猜想 2 补足非交换范围。第 1.1 节式 (1.1) 及其相邻文字给出生成元取逆、图直径和所有生成集上的最大值。上述定义连同冻结题面的指数与群域，由七条连续引文与 Lean 子串逐项覆盖。严格界、绝对前因子与换底的等价性来自允许群的自然对数具有大于 1 的共同下界。",
+  "source_digest": "6d54a7023e0210505014018323f733b8ebe68dada887ea44b814830b3422b624",
+  "target_id": "proposition"
+}
